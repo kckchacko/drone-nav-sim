@@ -1,0 +1,7 @@
+# Learned planner, rest classical.
+# Each block is one of: classical, learned, ground_truth.
+blocks:
+  localization: classical
+  mapping: classical
+  planning: learned
+  tracking: classical

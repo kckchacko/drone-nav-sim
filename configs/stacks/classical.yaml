@@ -1,0 +1,7 @@
+# Classical everywhere: the baseline row in the results table.
+# Each block is one of: classical, learned, ground_truth.
+blocks:
+  localization: classical
+  mapping: classical
+  planning: classical
+  tracking: classical

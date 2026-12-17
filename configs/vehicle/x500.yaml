@@ -1,0 +1,2 @@
+# Stock PX4 X500 with a front depth camera.
+px4_sim_model: gz_x500_depth
