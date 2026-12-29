@@ -1,0 +1,13 @@
+# Dev container. See docker/README.md.
+services:
+  dev:
+    image: drone-nav-sim-dev
+    build: docker
+    init: true
+    command: sleep infinity
+    volumes:
+      - .:/workspace
+      - /tmp/.X11-unix:/tmp/.X11-unix # lets Gazebo open a window on the host
+    environment:
+      DISPLAY: ${DISPLAY:-}
+      QT_X11_NO_MITSHM: 1

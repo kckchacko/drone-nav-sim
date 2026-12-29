@@ -8,21 +8,19 @@ A simulated drone that flies from point A to point B through a GPS-denied parkin
 
 PX4 SITL, Gazebo Harmonic and ROS 2 Jazzy on Ubuntu 24.04, flying the stock `gz_x500_depth` model.
 
-## Build
+## Getting started
 
-With ROS 2 Jazzy sourced:
-
-```bash
-cd ros2_ws && colcon build
-```
-
-## Test
-
-Needs `pytest` and `pyyaml`:
+Everything runs in one Docker container, on Linux or WSL2. [docker/README.md](docker/README.md) covers installing Docker and turning on the GPU. After that:
 
 ```bash
-python -m pytest tests
+docker compose up -d --build
 ```
+
+```bash
+docker compose exec dev docker/check.sh
+```
+
+The second command runs the same lint, tests and workspace build as CI.
 
 ## Layout
 
@@ -40,7 +38,7 @@ python -m pytest tests
 | `learning/` | Datasets, training scripts, model export | Kevin |
 | `analysis/` | ULog and rosbag parsing, plots | Kevin |
 | `docs/se/` | ConOps, requirements, verification, reviews | Edward |
-| `docker/` | Dev image | Kevin |
+| `docker/`, `compose*.yaml` | Dev container and the scripts CI runs | Kevin |
 | `tests/` | Repo-level tests | Joint |
 
 ### ROS 2 packages

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      # Rebuilt only when docker/ changes; otherwise restored from the cache.
+      - name: Build dev image
+        uses: docker/build-push-action@v7
+        with:
+          context: docker
+          tags: drone-nav-sim-dev
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Root, because the runner's checkout belongs to a different user id than the container's.
+      - name: Lint, unit tests and workspace build
+        run: docker compose run --rm --user root dev docker/check.sh
+
+      - name: Simulator smoke test
+        run: docker compose run --rm --user root dev docker/smoke_test.sh
