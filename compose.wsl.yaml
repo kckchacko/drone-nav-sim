@@ -1,0 +1,11 @@
+# GPU rendering for Gazebo on WSL2. Use it by listing it in .env; see docker/README.md.
+services:
+  dev:
+    devices:
+      - /dev/dxg
+    volumes:
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+    environment:
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib
+      GALLIUM_DRIVER: d3d12
+      MESA_D3D12_DEFAULT_ADAPTER_NAME: NVIDIA
